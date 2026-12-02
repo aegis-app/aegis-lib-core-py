@@ -1,0 +1,41 @@
+# aegis-lib-core (Python 版)
+
+Aegis ハブ (aegis-alert-system) の種別ライブラリ群が共有する小さな基盤の
+Python 版。Node 版 `aegis-lib-core` のうち、Python 版種別ライブラリが
+必要とする最小限だけを移植したもの (版数は Node 版と揃える)。
+
+## 内容
+
+| モジュール | 内容 |
+|---|---|
+| `fetch` | JSON / テキスト取得 (User-Agent + 15秒タイムアウト。Node 版 fetch-json 相当) |
+| `log` | ファミリー共通ログ形式 (`JST [LEVEL] [tag] 本文`) の整形と出力 |
+| `util` | User-Agent、num_or_null (JavaScript の Number() 意味論に揃えた数値解釈) |
+
+## あえて入れていないもの (最小に保つ判断)
+
+- `fetch-text` の curl フォールバック (403 時)・送信プロキシ対応:
+  必要とする種別 (停電・通信障害) の Python 版を作る段で追加する
+- 最小 XML パーサ: 電文系 (jma-xml) の Python 版を作る段で追加する
+- イベント封筒 (A2sEventBase) の型: Python では各種別パッケージが
+  dataclass で自前のイベント型を持ち、`to_dict()` で Node 版と同一の
+  フィールド名 (camelCase) の辞書を返す形にしている
+- describeError (cause チェーン展開): 例外の文面を契約に含める種別が
+  出てきた段で追加する
+
+## 使い方
+
+```python
+from aegis_lib_core import fetch_json, log_warn
+
+data = fetch_json("https://www.jma.go.jp/bosai/tidelevel/data/tide/tide_time.json", label="気象庁")
+log_warn("取得結果が想定と違います", "tide")
+```
+
+依存は Python 標準ライブラリのみ (Python 3.11+)。
+
+## テスト
+
+```sh
+python -m unittest discover -s tests   # 7件
+```
