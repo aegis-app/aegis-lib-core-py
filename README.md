@@ -10,7 +10,7 @@ Python 版。Node 版 `aegis-lib-core` のうち、Python 版種別ライブラ�
 |---|---|
 | `fetch` | JSON / テキスト取得 (User-Agent + 15秒タイムアウト。Node 版 fetch-json 相当) |
 | `log` | ファミリー共通ログ形式 (`JST [LEVEL] [tag] 本文`) の整形と出力 |
-| `util` | User-Agent、num_or_null (JavaScript の Number() 意味論に揃えた数値解釈) |
+| `util` | User-Agent、num_or_null (JavaScript の Number() 意味論に揃えた数値解釈)、depth_or_null (深さ解釈)、rounded_coord_key / eew_base_key (EEW の同一視キー規則。Wolfx の移植段で追加) |
 | `error` | describe_error (例外を原因チェーンまで1行に展開。避難情報の移植段で追加) |
 
 ## あえて入れていないもの (最小に保つ判断)

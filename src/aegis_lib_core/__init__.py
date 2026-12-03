@@ -8,14 +8,16 @@ Node 版 aegis-lib-core のうち、Python 版種別ライブラリが必要と
 from .error import describe_error
 from .fetch import FETCH_TIMEOUT_SECONDS, FetchError, fetch_json, fetch_text
 from .log import LogLevel, format_log_line, format_log_time, log_error, log_info, log_warn
-from .util import USER_AGENT, num_or_null
+from .util import USER_AGENT, depth_or_null, eew_base_key, num_or_null, rounded_coord_key
 
 __all__ = [
     "FETCH_TIMEOUT_SECONDS",
     "FetchError",
     "LogLevel",
     "USER_AGENT",
+    "depth_or_null",
     "describe_error",
+    "eew_base_key",
     "fetch_json",
     "fetch_text",
     "format_log_line",
@@ -24,6 +26,7 @@ __all__ = [
     "log_info",
     "log_warn",
     "num_or_null",
+    "rounded_coord_key",
 ]
 
 __version__ = "0.1.0"

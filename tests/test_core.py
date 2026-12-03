@@ -15,10 +15,13 @@ import _bootstrap  # noqa: F401
 from aegis_lib_core import (
     USER_AGENT,
     FetchError,
+    depth_or_null,
     describe_error,
+    eew_base_key,
     fetch_json,
     format_log_line,
     num_or_null,
+    rounded_coord_key,
 )
 
 
@@ -137,3 +140,37 @@ class DescribeErrorTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DepthOrNullTest(unittest.TestCase):
+    def test_負値は不明センチネルとして_none_0は保持(self):
+        self.assertIsNone(depth_or_null(-1))
+        self.assertIsNone(depth_or_null("ごく浅い"))
+        self.assertEqual(depth_or_null(0), 0)
+        self.assertEqual(depth_or_null(10), 10)
+        self.assertEqual(depth_or_null("60"), 60)
+
+
+class CoordKeyTest(unittest.TestCase):
+    def test_座標キーは_js_tofixed_の丸めで作る(self):
+        # 📌 32.25 は二進で正確な同点値。JS の toFixed は "32.3"、
+        # Python の書式化 (銀行丸め) は "32.2" になるため、JS 側へ
+        # そろえた実装でなければキーが経路間で分裂する
+        self.assertEqual(rounded_coord_key(32.25, 130.5), "@32.3,130.5")
+        self.assertEqual(rounded_coord_key(24.65, 45.05), "@24.6,45.0")
+        self.assertEqual(rounded_coord_key(None, 130.5), "")
+        self.assertEqual(rounded_coord_key(32.3, None), "")
+
+    def test_eew_base_keyは_event_id優先でフォールバックを持つ(self):
+        self.assertEqual(
+            eew_base_key("20261119022225", "2026/11/19 02:22:25", "@32.3,130.5", "熊本県"),
+            "eew-id:20261119022225",
+        )
+        self.assertEqual(
+            eew_base_key(None, "2026/11/19 02:22:25", "@32.3,130.5", "熊本県"),
+            "eew-2026/11/19 02:22:25@32.3,130.5",
+        )
+        self.assertEqual(
+            eew_base_key("", "2026/11/19 02:22:25", "", "熊本県"),
+            "eew-2026/11/19 02:22:25-熊本県",
+        )
