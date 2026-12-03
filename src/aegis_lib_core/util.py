@@ -113,3 +113,19 @@ def eew_base_key(
     if coord_key:
         return f"eew-{origin_time}{coord_key}"
     return f"eew-{origin_time}-{hypo_name}"
+
+
+def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    """2点間の距離 (km、ヒュベニの公式。Node 版 haversineKm と同一)。
+
+    📌 P2P 551 の複数報グルーピング (震央座標の近接判定) で使う
+    ため、P2P 経路の Python 版を作る段で追加した。Node 版と同じく
+    共有基盤に置く (計算式が経路ごとに食い違うと同一視が崩れる)。
+    """
+    r = 6371.0
+    p1 = lat1 * math.pi / 180
+    p2 = lat2 * math.pi / 180
+    dp = (lat2 - lat1) * math.pi / 180
+    dl = (lon2 - lon1) * math.pi / 180
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(a))

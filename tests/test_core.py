@@ -20,6 +20,7 @@ from aegis_lib_core import (
     eew_base_key,
     fetch_json,
     format_log_line,
+    haversine_km,
     num_or_null,
     rounded_coord_key,
 )
@@ -174,3 +175,10 @@ class CoordKeyTest(unittest.TestCase):
             eew_base_key("", "2026/11/19 02:22:25", "", "熊本県"),
             "eew-2026/11/19 02:22:25-熊本県",
         )
+
+
+class HaversineTest(unittest.TestCase):
+    def test_node版と同値になる(self):
+        # 📌 期待値は Node 版 haversineKm の実測 (35,135)-(36,136)
+        self.assertAlmostEqual(haversine_km(35, 135, 36, 136), 143.38265213187307, places=9)
+        self.assertEqual(haversine_km(32.3, 130.4, 32.3, 130.4), 0.0)
