@@ -16,25 +16,43 @@ from .util import (
     num_or_null,
     rounded_coord_key,
 )
+from .xml import (
+    XmlNode,
+    child_of,
+    child_text,
+    descendants,
+    first_descendant,
+    join_texts,
+    parse_xml,
+    to_half_digits,
+)
 
 __all__ = [
     "FETCH_TIMEOUT_SECONDS",
     "FetchError",
     "LogLevel",
     "USER_AGENT",
+    "XmlNode",
+    "child_of",
+    "child_text",
     "depth_or_null",
+    "descendants",
     "describe_error",
     "eew_base_key",
     "fetch_json",
     "fetch_text",
+    "first_descendant",
     "format_log_line",
     "format_log_time",
     "haversine_km",
+    "join_texts",
     "log_error",
     "log_info",
     "log_warn",
     "num_or_null",
+    "parse_xml",
     "rounded_coord_key",
+    "to_half_digits",
 ]
 
 __version__ = "0.1.0"
