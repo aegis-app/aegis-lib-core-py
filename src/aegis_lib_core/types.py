@@ -7,7 +7,7 @@ Node 版 aegis-lib-core の types.ts の移植。Python 版では種別・
 最小基盤方針)
 """
 
-# 📦 イベント種別 (26種別)
+# 📦 イベント種別 (27種別)
 EVENT_KINDS: tuple[str, ...] = (
     "quake",
     "eew",
@@ -40,9 +40,11 @@ EVENT_KINDS: tuple[str, ...] = (
     "outlook",
     # 🚒 消防庁被害報 (aegis-lib-fdma-py)
     "fdma-report",
+    # 🛣️ 道路通行止め (aegis-lib-road-closure-py)
+    "road-closure",
 )
 
-# 📦 取り込み経路 (19経路)
+# 📦 取り込み経路 (20経路)
 SOURCE_IDS: tuple[str, ...] = (
     "p2p",
     "wolfx-ws",
@@ -64,4 +66,7 @@ SOURCE_IDS: tuple[str, ...] = (
     "jma-nowcast",
     # 🚒 消防庁「災害情報」(aegis-lib-fdma-py)
     "fdma",
+    # 🛣️ 国土交通省「道路情報提供システム」+ NEXCO東日本発表 RSS
+    # (aegis-lib-road-closure-py)
+    "mlit-road",
 )
