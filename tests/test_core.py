@@ -15,6 +15,7 @@ import _bootstrap  # noqa: F401
 from aegis_lib_core import (
     USER_AGENT,
     FetchError,
+    describe_error,
     fetch_json,
     format_log_line,
     num_or_null,
@@ -107,6 +108,31 @@ class FetchJsonTest(unittest.TestCase):
         ):
             with self.assertRaises(FetchError):
                 fetch_json("https://example.invalid/x.json", label="気象庁")
+
+
+class DescribeErrorTest(unittest.TestCase):
+    def test_単一の例外は文面だけ(self):
+        self.assertEqual(describe_error(ValueError("形式を認識できませんでした")), "形式を認識できませんでした")
+
+    def test_原因チェーンは矢印でつなぎ_後段に型名を付ける(self):
+        try:
+            try:
+                raise ValueError("形式変更の疑い")
+            except ValueError as e:
+                raise RuntimeError("取得に失敗しました") from e
+        except RuntimeError as e:
+            self.assertEqual(
+                describe_error(e), "取得に失敗しました ← ValueError: 形式変更の疑い"
+            )
+
+    def test_文字列の_code_属性は末尾に付ける(self):
+        err = OSError("接続が切れました")
+        err.code = "ECONNRESET"  # type: ignore[attr-defined]
+        self.assertEqual(describe_error(err), "接続が切れました (ECONNRESET)")
+
+    def test_例外でない値はそのまま文字列化(self):
+        self.assertEqual(describe_error("文字列エラー"), "文字列エラー")
+        self.assertEqual(describe_error(None), "")
 
 
 if __name__ == "__main__":

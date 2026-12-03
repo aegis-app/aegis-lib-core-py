@@ -11,6 +11,7 @@ Python 版。Node 版 `aegis-lib-core` のうち、Python 版種別ライブラ�
 | `fetch` | JSON / テキスト取得 (User-Agent + 15秒タイムアウト。Node 版 fetch-json 相当) |
 | `log` | ファミリー共通ログ形式 (`JST [LEVEL] [tag] 本文`) の整形と出力 |
 | `util` | User-Agent、num_or_null (JavaScript の Number() 意味論に揃えた数値解釈) |
+| `error` | describe_error (例外を原因チェーンまで1行に展開。避難情報の移植段で追加) |
 
 ## あえて入れていないもの (最小に保つ判断)
 
@@ -20,8 +21,6 @@ Python 版。Node 版 `aegis-lib-core` のうち、Python 版種別ライブラ�
 - イベント封筒 (A2sEventBase) の型: Python では各種別パッケージが
   dataclass で自前のイベント型を持ち、`to_dict()` で Node 版と同一の
   フィールド名 (camelCase) の辞書を返す形にしている
-- describeError (cause チェーン展開): 例外の文面を契約に含める種別が
-  出てきた段で追加する
 
 ## 使い方
 
@@ -37,5 +36,5 @@ log_warn("取得結果が想定と違います", "tide")
 ## テスト
 
 ```sh
-python -m unittest discover -s tests   # 7件
+python -m unittest discover -s tests   # 11件
 ```
