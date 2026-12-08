@@ -7,7 +7,7 @@ Node 版 aegis-lib-core の types.ts の移植。Python 版では種別・
 最小基盤方針)
 """
 
-# 📦 イベント種別 (29種別)
+# 📦 イベント種別 (31種別)
 EVENT_KINDS: tuple[str, ...] = (
     "quake",
     "eew",
@@ -48,9 +48,18 @@ EVENT_KINDS: tuple[str, ...] = (
     # 🌧️ 危険度分布 (気象庁キキクル: 土砂災害・浸水害・洪水害の
     # 1kmメッシュ危険度を都道府県へ集約。ハブ判断記録 62)
     "hazard-risk",
+    # 交通量異常 (国土交通省 xROAD の交通量データを直近28日
+    # 中央値と比較して検知する異常。要因の帰属を必須とする。
+    # aegis-lib-xroad-py)
+    "traffic-anomaly",
+    # 🌫️ 大気環境 (環境省「そらまめ君」の PM2.5: 都道府県が
+    # 実施した注意喚起と、暫定指針の判断値 (5–7時平均 85 /
+    # 5–12時平均 80 µg/m³) の実測超過を都道府県単位で表す。
+    # ハブ内蔵変換、ハブ判断記録 64)
+    "air-quality",
 )
 
-# 📦 取り込み経路 (21経路)
+# 📦 取り込み経路 (24経路)
 SOURCE_IDS: tuple[str, ...] = (
     "p2p",
     "wolfx-ws",
@@ -78,4 +87,15 @@ SOURCE_IDS: tuple[str, ...] = (
     # 🛣️ 国土交通省「道路情報提供システム」+ NEXCO東日本発表 RSS
     # (aegis-lib-road-closure-py)
     "mlit-road",
+    # 国土交通省 xROAD の交通量データ (交通量異常検知。
+    # aegis-lib-xroad-py)
+    "xroad",
+    # 🌫️ 環境省大気汚染物質広域監視システム「そらまめ君」
+    # (PM2.5 の測定値と注意喚起の実施状況。ハブ内蔵変換、
+    # ハブ判断記録 64)
+    "soramame",
+    # 🌊 PTWC (太平洋津波警報センター、NOAA/NWS) の CAP 津波
+    # 情報 (tsunami 種別へ取り込む国外経路。ハブ内蔵変換、
+    # ハブ判断記録 65)
+    "ptwc",
 )
