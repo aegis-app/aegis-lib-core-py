@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aegis-lib-core"
-version = "0.3.0"
+version = "0.5.0"
 license = {text = "MIT"}
 description = "Aegis ハブ種別ライブラリの共有基盤 (Python 版: 取得・ログ・数値解釈)"
 requires-python = ">=3.11"

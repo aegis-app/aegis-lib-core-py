@@ -7,7 +7,7 @@ Node 版 aegis-lib-core の types.ts の移植。Python 版では種別・
 最小基盤方針)
 """
 
-# 📦 イベント種別 (27種別)
+# 📦 イベント種別 (29種別)
 EVENT_KINDS: tuple[str, ...] = (
     "quake",
     "eew",
@@ -42,9 +42,15 @@ EVENT_KINDS: tuple[str, ...] = (
     "fdma-report",
     # 🛣️ 道路通行止め (aegis-lib-road-closure-py)
     "road-closure",
+    # 📳 地震感知情報 (P2P地震情報 9611 のユーザ報告集計。
+    # aegis-lib-p2p-py。ハブ判断記録 58)
+    "userquake",
+    # 🌧️ 危険度分布 (気象庁キキクル: 土砂災害・浸水害・洪水害の
+    # 1kmメッシュ危険度を都道府県へ集約。ハブ判断記録 62)
+    "hazard-risk",
 )
 
-# 📦 取り込み経路 (20経路)
+# 📦 取り込み経路 (21経路)
 SOURCE_IDS: tuple[str, ...] = (
     "p2p",
     "wolfx-ws",
@@ -64,6 +70,9 @@ SOURCE_IDS: tuple[str, ...] = (
     "telecom-outage",
     "tide",
     "jma-nowcast",
+    # 🌧️ 危険度分布 (気象庁キキクルのタイル。ハブ判断記録 62。
+    # 取り込みは当面ハブ内蔵で、雷と同じ jmatile 基盤の risk 系)
+    "jma-risk",
     # 🚒 消防庁「災害情報」(aegis-lib-fdma-py)
     "fdma",
     # 🛣️ 国土交通省「道路情報提供システム」+ NEXCO東日本発表 RSS
