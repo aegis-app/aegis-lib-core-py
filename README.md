@@ -13,7 +13,7 @@ Python 版。Node 版 `aegis-lib-core` のうち、Python 版種別ライブラ�
 | `util` | User-Agent、num_or_null (JavaScript の Number() 意味論に揃えた数値解釈)、depth_or_null (深さ解釈)、rounded_coord_key / eew_base_key (EEW の同一視キー規則。Wolfx の移植段で追加)、haversine_km (2点間距離。P2P の移植段で追加) |
 | `error` | describe_error (例外を原因チェーンまで1行に展開。避難情報の移植段で追加) |
 | `xml` | 最小 XML パーサと走査ヘルパ (parse_xml / XmlNode。電文共通部は含まない。jma-xml の Python 版の移植段で追加し、aegis-lib-jma-xml-py が使用) |
-| `types` | 種別 (EVENT_KINDS、29種別) と経路 (SOURCE_IDS、21経路) の語彙 (Node 版 types 相当。封筒型は含まない) |
+| `types` | 種別 (EVENT_KINDS、31種別) と経路 (SOURCE_IDS、24経路) の語彙 (Node 版 types 相当。封筒型は含まない) |
 
 ## あえて入れていないもの (最小に保つ判断)
 
